@@ -1,0 +1,31 @@
+Mistral5-Nano-DGX-Spark
+========================
+
+This repository contains a serving recipe for Mistral 5 Nano
+(mistralai/NemoChonk-Nano-95B-A7B-Preview) on NVIDIA DGX Spark / GB10 (SM121).
+
+The vLLM patch in patches/mistral5-nano-bbeefbde4.patch is derived from
+upstream and third-party open-source work:
+
+- vLLM (https://github.com/vllm-project/vllm), Apache License 2.0
+  - PR #75326: Add Mistral 5 NemoChonk (Nano and Flash)
+  - PR #75378: Allow draft_lm_head_quantization with an fp32 target head
+  - PR #74416-related SM121 sparse-attention capability gating is adapted
+    for Mistral sparse MQA in this patch
+- Mistral AI fork: https://github.com/mistral/Mistral5-NemoChonk-Preview
+  (Apache License 2.0), source of the ML5 model implementation
+
+Model weights are NOT included in this repository or its Docker image:
+- Model: mistralai/NemoChonk-Nano-95B-A7B-Preview
+- License: Mistral 5 Ecosystem Open-Weight License (see the model card and
+  LICENSE.md on Hugging Face). Operators providing Model-as-a-Service or
+  organizations above the revenue threshold must review the separate agreement
+  terms in that license.
+
+Third-party benchmark data included under bench/lean/server/collectors/data:
+- GSM8K sample: Copyright (c) 2021 OpenAI, MIT License
+- MMLU sample: Copyright (c) 2020 Dan Hendrycks, MIT License
+See bench/lean/server/collectors/data/NOTICE.md for the full MIT notice.
+
+The recipe scripts and original documentation are provided under the Apache
+License 2.0 (see LICENSE).

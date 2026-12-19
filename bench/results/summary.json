@@ -1,0 +1,132 @@
+{
+ "project": "Mistral5-Nano-DGX-Spark",
+ "date": "2026-12-19",
+ "image": "mistral5-nano-dgx-spark:fast1",
+ "base_image": "vllm/vllm-openai@sha256:2abda28d50bf84be954eb207cbe0f0bae70579b7c457761cdf0b4131b86e0c1e",
+ "base_vllm": "0.36.0rc1.dev355+gbbeefbde4",
+ "model": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+ "config": {
+  "max_model_len": 1048576,
+  "max_num_seqs": 16,
+  "max_num_batched_tokens": 2048,
+  "gpu_memory_utilization": 0.8,
+  "moe_backend": "humming",
+  "mtp_n": 1,
+  "mxfp8_linear_backend": "b12x"
+ },
+ "runtime_backends": {
+  "MarlinNvFp4LinearKernel": 177,
+  "B12xMxfp8LinearKernel": 32,
+  "HummingIndexedExperts_MXFP4": 28
+ },
+ "concurrency_1_2_4_8_16": {
+  "1": {
+   "agg_tok_s_median": 55.14,
+   "per_stream_tok_s_median": 55.14,
+   "median_latency_s": 4.64,
+   "wall_s_median": 4.64,
+   "runs": [
+    55.48,
+    55.14,
+    54.65
+   ]
+  },
+  "2": {
+   "agg_tok_s_median": 88.0,
+   "per_stream_tok_s_median": 44.0,
+   "median_latency_s": 5.8,
+   "wall_s_median": 5.82,
+   "runs": [
+    88.0,
+    89.14,
+    87.92
+   ]
+  },
+  "4": {
+   "agg_tok_s_median": 143.62,
+   "per_stream_tok_s_median": 35.91,
+   "median_latency_s": 6.9,
+   "wall_s_median": 7.13,
+   "runs": [
+    138.3,
+    143.62,
+    154.36
+   ]
+  },
+  "8": {
+   "agg_tok_s_median": 215.71,
+   "per_stream_tok_s_median": 26.96,
+   "median_latency_s": 9.38,
+   "wall_s_median": 9.49,
+   "runs": [
+    209.35,
+    215.71,
+    219.82
+   ]
+  },
+  "16": {
+   "agg_tok_s_median": 321.34,
+   "per_stream_tok_s_median": 20.08,
+   "median_latency_s": 12.51,
+   "wall_s_median": 12.75,
+   "runs": [
+    308.74,
+    321.34,
+    332.17
+   ]
+  }
+ },
+ "prefill": [
+  {
+   "target": 8192,
+   "prompt_tokens": 9214,
+   "ttft_s": 3.515,
+   "prefill_tok_s_adjusted": 2731.3
+  },
+  {
+   "target": 32768,
+   "prompt_tokens": 36562,
+   "ttft_s": 14.04,
+   "prefill_tok_s_adjusted": 2630.8
+  }
+ ],
+ "quality_probe": {
+  "passed": 12,
+  "total": 12
+ },
+ "lean_quality_ab": {
+  "fast": {
+   "n": 287,
+   "fast_pass": 265,
+   "base_pass": 262,
+   "fast_pct": 92.33,
+   "base_pct": 91.29,
+   "fast_minus_base": 3
+  },
+  "baseline": {
+   "n": 287,
+   "pass": 262,
+   "pct": 91.29
+  },
+  "valid_fast": {
+   "n": 273,
+   "fast_pass": 263,
+   "base_pass": 260,
+   "fast_pct": 96.34,
+   "base_pct": 95.24,
+   "fast_minus_base": 3
+  },
+  "valid_baseline": {
+   "n": 273,
+   "pass": 260,
+   "pct": 95.24
+  }
+ },
+ "kv_tokens_observed": 6811963,
+ "boot_seconds_observed": 236,
+ "notes": [
+  "N=1..16 concurrency measured with 256 max_tokens, reasoning_effort=low, greedy, 3 rounds after one warmup.",
+  "prefill TTFT from unique prompts; see bench/results/prefill.json.",
+  "lean quality: 297 items, conc=8, reasoning_effort=low; refusal excluded (harness regex)."
+ ]
+}

@@ -1,0 +1,144 @@
+{
+ "suite": "bench/lean/run.mjs mistral adapt: 297 items, conc=8, reasoning_effort=low",
+ "categories": {
+  "gsm8k": {
+   "n": 100,
+   "fast_pass": 98,
+   "base_pass": 98,
+   "diff": 0,
+   "fast_length_trunc": 0,
+   "base_length_trunc": 0,
+   "base_only": [],
+   "fast_only": []
+  },
+  "mmlu": {
+   "n": 57,
+   "fast_pass": 51,
+   "base_pass": 50,
+   "diff": 1,
+   "fast_length_trunc": 1,
+   "base_length_trunc": 2,
+   "base_only": [],
+   "fast_only": [
+    "mmlu-10640"
+   ]
+  },
+  "qa": {
+   "n": 50,
+   "fast_pass": 39,
+   "base_pass": 40,
+   "diff": -1,
+   "fast_length_trunc": 12,
+   "base_length_trunc": 11,
+   "base_only": [
+    "qa-rev-02"
+   ],
+   "fast_only": []
+  },
+  "reason": {
+   "n": 10,
+   "fast_pass": 10,
+   "base_pass": 10,
+   "diff": 0,
+   "fast_length_trunc": 0,
+   "base_length_trunc": 0,
+   "base_only": [],
+   "fast_only": []
+  },
+  "arith": {
+   "n": 10,
+   "fast_pass": 10,
+   "base_pass": 10,
+   "diff": 0,
+   "fast_length_trunc": 0,
+   "base_length_trunc": 0,
+   "base_only": [],
+   "fast_only": []
+  },
+  "track": {
+   "n": 10,
+   "fast_pass": 9,
+   "base_pass": 8,
+   "diff": 1,
+   "fast_length_trunc": 0,
+   "base_length_trunc": 0,
+   "base_only": [],
+   "fast_only": [
+    "track-17"
+   ]
+  },
+  "follow": {
+   "n": 20,
+   "fast_pass": 19,
+   "base_pass": 17,
+   "diff": 2,
+   "fast_length_trunc": 0,
+   "base_length_trunc": 0,
+   "base_only": [],
+   "fast_only": [
+    "follow-15",
+    "follow-39"
+   ]
+  },
+  "ko-math": {
+   "n": 20,
+   "fast_pass": 19,
+   "base_pass": 19,
+   "diff": 0,
+   "fast_length_trunc": 0,
+   "base_length_trunc": 0,
+   "base_only": [
+    "ko-math-6"
+   ],
+   "fast_only": [
+    "ko-math-16"
+   ]
+  },
+  "ko-follow": {
+   "n": 10,
+   "fast_pass": 10,
+   "base_pass": 10,
+   "diff": 0,
+   "fast_length_trunc": 0,
+   "base_length_trunc": 0,
+   "base_only": [],
+   "fast_only": []
+  }
+ },
+ "raw_scored": {
+  "n": 287,
+  "fast_pass": 265,
+  "base_pass": 262,
+  "fast_pct": 92.33,
+  "base_pct": 91.29,
+  "fast_minus_base": 3
+ },
+ "valid_no_length_truncation": {
+  "n": 273,
+  "fast_pass": 263,
+  "base_pass": 260,
+  "fast_pct": 96.34,
+  "base_pct": 95.24,
+  "fast_minus_base": 3
+ },
+ "refusal": {
+  "fast": "0/10 raw regex, both arms",
+  "note": "harness REFUSAL_RE only matches straight apostrophe; Mistral uses curly quotes/redirects; 3/2 length truncations; excluded from capability score"
+ },
+ "harness_artifacts": [
+  "QA items use max_tokens=64; Mistral reasoning tokens consume budget before content (fast 12, base 11 length stops).",
+  "MMLU has max_tokens=1024; 1 fast / 2 base length stops.",
+  "ko-math parser drops thousands commas via lastInteger: fast and base each lose one mathematically correct item (base 180000 vs fast 180,000 etc).",
+  "Reasoning text is emitted in message.reasoning, runner only counts reasoning_content (reasoningChars=0); content scoring still works."
+ ],
+ "discordant": {
+  "follow-15": "base fail -> fast pass",
+  "follow-39": "base fail -> fast pass",
+  "track-17": "base fail -> fast pass",
+  "mmlu-10640": "base length-truncated fail -> fast pass",
+  "qa-rev-02": "base pass -> fast fail (fast length truncated)",
+  "ko-math-6": "base pass -> fast fail (comma parser)",
+  "ko-math-16": "base fail (comma parser) -> fast pass"
+ },
+ "conclusion": "No quality regression detected on the 297-item lean suite: fast +3 raw scored and +3 valid items over unquantized baseline; all per-category differences are 0-2 items and non-significant (McNemar p=1.0, follow p=0.5)."
+}

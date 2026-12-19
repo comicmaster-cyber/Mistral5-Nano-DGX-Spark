@@ -1,0 +1,42 @@
+{
+ "salt": 1797642122,
+ "baseline_ttft_s": 0.1418565991334617,
+ "results": [
+  {
+   "target": 8192,
+   "rows": [
+    {
+     "ttft_s": 3.5153305060230196,
+     "prompt_tokens": 9214,
+     "completion_tokens": 8,
+     "prefill_tok_s_raw": 2621.0906724739307
+    }
+   ],
+   "best": {
+    "ttft_s": 3.5153305060230196,
+    "prompt_tokens": 9214,
+    "completion_tokens": 8,
+    "prefill_tok_s_raw": 2621.0906724739307
+   },
+   "prefill_tok_s_adjusted": 2731.309105780391
+  },
+  {
+   "target": 32768,
+   "rows": [
+    {
+     "ttft_s": 14.039748423732817,
+     "prompt_tokens": 36562,
+     "completion_tokens": 8,
+     "prefill_tok_s_raw": 2604.1777171872627
+    }
+   ],
+   "best": {
+    "ttft_s": 14.039748423732817,
+    "prompt_tokens": 36562,
+    "completion_tokens": 8,
+    "prefill_tok_s_raw": 2604.1777171872627
+   },
+   "prefill_tok_s_adjusted": 2630.7587122879336
+  }
+ ]
+}

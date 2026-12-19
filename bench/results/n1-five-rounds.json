@@ -1,0 +1,53 @@
+{
+ "base": "http://localhost:30000/v1",
+ "model": "mistral5-nano",
+ "max_tokens": 256,
+ "effort": "low",
+ "rounds": [
+  {
+   "n": 1,
+   "round": 0,
+   "wall_s": 7.098,
+   "tokens": 256,
+   "agg_tok_s": 36.07,
+   "median_latency_s": 7.097,
+   "errors": []
+  },
+  {
+   "n": 1,
+   "round": 1,
+   "wall_s": 4.592,
+   "tokens": 256,
+   "agg_tok_s": 55.75,
+   "median_latency_s": 4.591,
+   "errors": []
+  },
+  {
+   "n": 1,
+   "round": 2,
+   "wall_s": 4.69,
+   "tokens": 256,
+   "agg_tok_s": 54.58,
+   "median_latency_s": 4.69,
+   "errors": []
+  },
+  {
+   "n": 1,
+   "round": 3,
+   "wall_s": 4.738,
+   "tokens": 256,
+   "agg_tok_s": 54.04,
+   "median_latency_s": 4.737,
+   "errors": []
+  },
+  {
+   "n": 1,
+   "round": 4,
+   "wall_s": 4.639,
+   "tokens": 256,
+   "agg_tok_s": 55.19,
+   "median_latency_s": 4.638,
+   "errors": []
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+.git
+.github
+.env
+cache
+logs
+models
+.state
+bench
+docs
+README.md

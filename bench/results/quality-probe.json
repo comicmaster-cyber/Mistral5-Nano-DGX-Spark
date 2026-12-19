@@ -1,0 +1,67 @@
+{
+ "passed": 12,
+ "total": 12,
+ "score": 1.0,
+ "items": [
+  {
+   "id": "arith-100",
+   "ok": true,
+   "detail": "5050"
+  },
+  {
+   "id": "arith-mul",
+   "ok": true,
+   "detail": "391"
+  },
+  {
+   "id": "korean-capital",
+   "ok": true,
+   "detail": "서울"
+  },
+  {
+   "id": "korean-math",
+   "ok": true,
+   "detail": "3100"
+  },
+  {
+   "id": "korean-translate",
+   "ok": true,
+   "detail": "I went to the library yesterday."
+  },
+  {
+   "id": "code-sum-sq",
+   "ok": true,
+   "detail": "385"
+  },
+  {
+   "id": "eda-verilog",
+   "ok": true,
+   "detail": "Blocking (`=`) updates the variable immediately so later statements see the new value, whereas non-blocking (`<=`) schedules the update for the end of the current time step, so other processes see the old value until then."
+  },
+  {
+   "id": "instruct-exact",
+   "ok": true,
+   "detail": "OK-MISTRAL5-7"
+  },
+  {
+   "id": "needle-30k",
+   "ok": true,
+   "detail": "secs=9.23 content=4815162342"
+  },
+  {
+   "id": "tool-call",
+   "ok": true,
+   "detail": "[{\"id\": \"pp1eQQlGC\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"{\\\"city\\\": \\\"Seoul\\\"}\"}}]"
+  },
+  {
+   "id": "json-schema",
+   "ok": true,
+   "detail": "{\"name\":\"Ada\",\"age\":36}"
+  },
+  {
+   "id": "vision",
+   "ok": true,
+   "detail": "secs=0.62 content=Red"
+  }
+ ]
+}
